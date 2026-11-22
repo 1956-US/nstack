@@ -1,0 +1,20 @@
+{
+ "W": 1920,
+ "H": 1200,
+ "WX": 180,
+ "WY": 48,
+ "WW": 1560,
+ "WH": 975,
+ "R": 14,
+ "CAP_Y": 1052,
+ "CAP_H": 120,
+ "FPS": 30,
+ "VIEW_W": 1440,
+ "VIEW_H": 900,
+ "CARD_S": 2.6,
+ "END_S": 3.4,
+ "accent": "#f97316",
+ "ink": "#111827",
+ "font": "Inter",
+ "fontCss": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+}

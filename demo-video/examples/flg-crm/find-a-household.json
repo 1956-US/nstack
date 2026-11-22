@@ -1,0 +1,110 @@
+{
+ "name": "find-a-household",
+ "title": "Find a household",
+ "subtitle": "FLG CRM",
+ "mode": "walkthrough",
+ "start": "/objects/households",
+ "brand": {
+  "accent": "#b8893b",
+  "ink": "#121416",
+  "font": "Manrope",
+  "fontCss": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap",
+  "logo": "flg-logo.png"
+ },
+ "before": [
+  {
+   "click": {
+    "role": "button",
+    "name": "Continue"
+   }
+  },
+  {
+   "click": {
+    "role": "button",
+    "name": "Sign in"
+   }
+  },
+  {
+   "see": {
+    "role": "link",
+    "name": "Households"
+   }
+  },
+  {
+   "goto": "/objects/households"
+  },
+  {
+   "click": {
+    "role": "button",
+    "name": "Close banner"
+   },
+   "optional": true
+  },
+  {
+   "wait": 800
+  }
+ ],
+ "lines": [
+  {
+   "step": "1 \u00b7 Search",
+   "say": "Every client in the CRM belongs to a household. To find one, click the search icon at the top left.",
+   "do": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Search"
+     }
+    }
+   ]
+  },
+  {
+   "step": "2 \u00b7 Type a name",
+   "say": "Type part of any name. The household's name works, and so does the name of anyone in it.",
+   "do": [
+    {
+     "type": "focused",
+     "text": "Strosin",
+     "delay": 110
+    }
+   ]
+  },
+  {
+   "step": "3 \u00b7 Open it",
+   "say": "Matches show up as you type. Click the household to open it.",
+   "do": [
+    {
+     "click": {
+      "css": "button[data-selection-appearance]:has-text(\"Strosin, Wellington\"):has-text(\"Household\"):not(:has-text(\"member\"))"
+     }
+    }
+   ]
+  },
+  {
+   "step": "4 \u00b7 The household page",
+   "say": "On the left are the red zone and the key fields. Notes, products, and tasks are in the tabs across the top.",
+   "do": [
+    {
+     "point": {
+      "text": "Red Zone",
+      "exact": true
+     }
+    },
+    {
+     "wait": 1600
+    },
+    {
+     "point": {
+      "role": "link",
+      "name": "Notes"
+     }
+    },
+    {
+     "glide": [
+      1180,
+      108
+     ]
+    }
+   ]
+  }
+ ]
+}
