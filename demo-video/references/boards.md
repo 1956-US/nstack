@@ -54,6 +54,7 @@ One JSON file per video. `steps.mjs` checks every key before anything records.
 | `type` | `{"type": T, "text": "…", "delay": 55, "clear": true}` | Clicks T then types key by key (with key sounds). `"type": "focused"` types into the focused field. |
 | `press` | `{"press": "Enter"}` | One key. |
 | `point` | `{"point": T}` | Glide the cursor to T. |
+| `select` | `{"select": T, "option": "Adult child"}` | Glide to a native `<select>` T and pick the option with that label. |
 | `zoom` / `unzoom` | `{"zoom": T, "scale": 1.5}` | Centered zoom on T, then back. |
 | `see` | `{"see": T}` | Wait until T shows, else stop. |
 | `gone` | `{"gone": T}` | Wait until T is hidden (a toast). |

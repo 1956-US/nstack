@@ -1,6 +1,6 @@
-export const ACTIONS = ["goto", "glide", "wait", "press", "unzoom", "point", "zoom", "click", "type", "scroll", "gone", "see"];
-const TARGET_ACTIONS = ["point", "zoom", "click", "type", "gone", "see"];
-const EXTRA_KEYS = { zoom: ["scale"], type: ["text", "delay", "clear"], click: ["force", "optional"] };
+export const ACTIONS = ["goto", "glide", "wait", "press", "unzoom", "point", "zoom", "click", "select", "type", "scroll", "gone", "see"];
+const TARGET_ACTIONS = ["point", "zoom", "click", "select", "type", "gone", "see"];
+const EXTRA_KEYS = { zoom: ["scale"], type: ["text", "delay", "clear"], click: ["force", "optional"], select: ["option"] };
 const TARGET_KEYS = ["role", "name", "text", "placeholder", "label", "css", "exact", "nth", "in", "last"];
 const BOARD_KEYS = ["name", "title", "subtitle", "mode", "start", "brand", "before", "lines", "end", "allowHosts", "voice"];
 
@@ -37,6 +37,7 @@ export function boardProblems(board, file = board?.name ?? "?") {
       for (const k of Object.keys(a)) if (k !== kind && !(EXTRA_KEYS[kind] ?? []).includes(k)) out.push(`${where(i)}: action ${show(a)} has unknown key "${k}"`);
       if (TARGET_ACTIONS.includes(kind) && !(kind === "type" && a.type === "focused")) target(a[kind], i, kind);
       if (kind === "type" && typeof a.text !== "string") out.push(`${where(i)}: type ${show(a)} needs "text"`);
+      if (kind === "select" && typeof a.option !== "string") out.push(`${where(i)}: select ${show(a)} needs "option", the label to pick`);
     }
   };
   actions(board.before, -1);
@@ -186,6 +187,15 @@ export function makeRunner({ page, base, board, wait = (ms) => page.waitForTimeo
         if (e instanceof StoryboardError) fail(`${e.message.split(": ").slice(-1)[0]}: ${show(a.click)}`);
         throw e;
       });
+    }
+    if (a.select) {
+      const { el, at } = await center(a.select);
+      await glide(...at);
+      clicks.push(now());
+      await el.selectOption({ label: a.option }).catch(() => fail(`no option "${a.option}" in ${show(a.select)}`));
+      await settle(page);
+      await wait(500);
+      return;
     }
     if (a.type) {
       if (a.type !== "focused") {
