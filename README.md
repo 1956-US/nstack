@@ -6,7 +6,14 @@ Claude Code skills Nathan shares. Each folder is one skill; its `README.md` says
 |---|---|---|
 | demo-video | `/demo-video [sales\|walkthrough] <app> <flows>` | Narrated, captioned screen-recording tutorials or sales demos of any web app, recorded on fake local data |
 
-To use a skill, copy its folder into `~/.claude/skills/`.
+Install it as a Claude Code plugin; nothing is copied into `~/.claude/skills`:
+
+```bash
+claude plugin marketplace add nfales7/nstack
+claude plugin install nstack@nstack
+```
+
+Each skill is a folder under `skills/`. Push a change, and machines with the plugin pick it up when the marketplace updates.
 
 ## What goes here
 

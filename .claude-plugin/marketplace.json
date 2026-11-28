@@ -1,0 +1,7 @@
+{
+  "name": "nstack",
+  "owner": { "name": "Nathan Fales" },
+  "plugins": [
+    { "name": "nstack", "source": "./", "description": "Claude Code skills Nathan shares." }
+  ]
+}

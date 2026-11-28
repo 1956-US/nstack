@@ -1,0 +1,9 @@
+{
+  "name": "nstack",
+  "version": "1.0.0",
+  "description": "Claude Code skills Nathan shares: no client data, keys only by environment variable name.",
+  "author": {
+    "name": "Nathan Fales"
+  },
+  "repository": "https://github.com/nfales7/nstack"
+}

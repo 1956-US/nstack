@@ -30,10 +30,11 @@ First run: six FLG CRM tutorials, 2026-11-21 (`examples/flg-crm`). Setup for a n
 
 ## Commands
 
-Tools live in `tools/` (run `npm install` there once). Output: `~/code/scratch/demo-video/<date>-<slug>/`, with `boards/` and `runs/<board>/`.
+Tools live in `tools/`. A plugin update replaces this folder, so install the Node packages whenever `tools/node_modules` is missing (first line below). Output: `~/code/scratch/demo-video/<date>-<slug>/`, with `boards/` and `runs/<board>/`.
 
 ```bash
-T=~/.claude/skills/demo-video/tools
+T=${CLAUDE_SKILL_DIR}/tools
+[ -d $T/node_modules ] || (cd $T && npm install && npx playwright-core install chromium-headless-shell)
 python3 $T/rehearse.py board.json runs/x/tts && node $T/clip.mjs $URL board.json runs/x/tts runs/x   # rehearsal
 DEMO_URL=$URL $T/run.sh board.json runs/x                      # voice + record + finish, one machine
 $T/run.sh --stage voice|record|finish board.json runs/x        # one stage at a time
