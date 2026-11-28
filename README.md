@@ -9,7 +9,7 @@ Claude Code skills Nathan shares. Each folder is one skill; its `README.md` says
 Install it as a Claude Code plugin; nothing is copied into `~/.claude/skills`:
 
 ```bash
-claude plugin marketplace add nfales7/nstack
+claude plugin marketplace add 1956-US/nstack
 claude plugin install nstack@nstack
 ```
 
