@@ -191,8 +191,16 @@ export function makeRunner({ page, base, board, wait = (ms) => page.waitForTimeo
     if (a.select) {
       const { el, at } = await center(a.select);
       await glide(...at);
+      try {
+        await el.selectOption({ label: a.option }, { timeout: visibleMs });
+      } catch (error) {
+        const text = error instanceof Error ? error.message : String(error);
+        const why = text.split("\n")[0];
+        if (text.includes("not a <select>")) fail(`target is not a <select>: ${show(a.select)}`);
+        if (text.includes("option being selected is not enabled")) fail(`option "${a.option}" is disabled in ${show(a.select)}`);
+        fail(`no option "${a.option}" in ${show(a.select)}: ${why}`);
+      }
       clicks.push(now());
-      await el.selectOption({ label: a.option }).catch(() => fail(`no option "${a.option}" in ${show(a.select)}`));
       await settle(page);
       await wait(500);
       return;
