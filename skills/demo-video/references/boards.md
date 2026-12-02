@@ -56,6 +56,7 @@ One JSON file per video. `steps.mjs` checks every key before anything records.
 | `point` | `{"point": T}` | Glide the cursor to T. |
 | `select` | `{"select": T, "option": "Adult child"}` | Glide to a native `<select>` T and pick the option with that label. |
 | `zoom` / `unzoom` | `{"zoom": T, "scale": 1.5}` | Centered zoom on T, then back. |
+| `upload` | `{"upload": {"label": "CSV file"}, "file": "/abs/list.csv", "point": T}` | Sets the file on a file input (hidden ones too), no file picker. `point` glides the cursor to the visible button first. |
 | `see` | `{"see": T}` | Wait until T shows, else stop. |
 | `gone` | `{"gone": T}` | Wait until T is hidden (a toast). |
 | `glide`, `wait`, `scroll` | `{"glide": [x, y]}`, `{"wait": 800}`, `{"scroll": 400}` | Viewport is 1440×900. |

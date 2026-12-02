@@ -1,6 +1,6 @@
-export const ACTIONS = ["goto", "glide", "wait", "press", "unzoom", "point", "zoom", "click", "select", "type", "scroll", "gone", "see"];
-const TARGET_ACTIONS = ["point", "zoom", "click", "select", "type", "gone", "see"];
-const EXTRA_KEYS = { zoom: ["scale"], type: ["text", "delay", "clear"], click: ["force", "optional"], select: ["option"] };
+export const ACTIONS = ["goto", "glide", "wait", "press", "unzoom", "point", "zoom", "click", "select", "type", "scroll", "gone", "see", "upload"];
+const TARGET_ACTIONS = ["point", "zoom", "click", "select", "type", "gone", "see", "upload"];
+const EXTRA_KEYS = { zoom: ["scale"], type: ["text", "delay", "clear"], click: ["force", "optional"], select: ["option"], upload: ["file", "point"] };
 const TARGET_KEYS = ["role", "name", "text", "placeholder", "label", "css", "exact", "nth", "in", "last"];
 const BOARD_KEYS = ["name", "title", "subtitle", "mode", "start", "brand", "before", "lines", "end", "allowHosts", "voice"];
 
@@ -37,6 +37,8 @@ export function boardProblems(board, file = board?.name ?? "?") {
       for (const k of Object.keys(a)) if (k !== kind && !(EXTRA_KEYS[kind] ?? []).includes(k)) out.push(`${where(i)}: action ${show(a)} has unknown key "${k}"`);
       if (TARGET_ACTIONS.includes(kind) && !(kind === "type" && a.type === "focused")) target(a[kind], i, kind);
       if (kind === "type" && typeof a.text !== "string") out.push(`${where(i)}: type ${show(a)} needs "text"`);
+      if (kind === "upload" && (typeof a.file !== "string" || !a.file.startsWith("/"))) out.push(`${where(i)}: upload ${show(a)} needs "file", an absolute path`);
+      if (kind === "upload" && a.point) target(a.point, i, "upload point");
       if (kind === "select" && typeof a.option !== "string") out.push(`${where(i)}: select ${show(a)} needs "option", the label to pick`);
     }
   };
@@ -134,6 +136,18 @@ export function makeRunner({ page, base, board, wait = (ms) => page.waitForTimeo
   };
 
   const act = async (a) => {
+    if (a.upload) {
+      if (a.point) {
+        const { at } = await center(a.point);
+        await glide(...at);
+        await wait(250);
+        clicks.push(now());
+      }
+      await locate(page, a.upload).setInputFiles(a.file).catch((e) => fail(`upload failed for ${show(a.upload)}: ${e.message.split("\n")[0]}`));
+      await settle(page);
+      await wait(600);
+      return;
+    }
     if (a.goto) {
       await page.goto(`${base}${a.goto}`, { waitUntil: "load" });
       await settle(page, 6000);
